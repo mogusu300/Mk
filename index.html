@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>Mogusu Kerini — Systems Architect</title>
+
+<!-- ═══ PWA ESSENTIALS ═══ -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#07070C" id="theme-meta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MK System">
+<meta name="application-name" content="MK System">
+<meta name="msapplication-TileColor" content="#07070C">
+<meta name="msapplication-TileImage" content="icons/icon-144x144.png">
+
+<!-- ═══ APPLE TOUCH ICONS ═══ -->
+<link rel="apple-touch-icon" href="icons/icon-180x180.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152x152.png">
+<link rel="apple-touch-icon" sizes="144x144" href="icons/icon-144x144.png">
+<link rel="apple-touch-icon" sizes="120x120" href="icons/icon-120x120.png">
+<link rel="apple-touch-icon" sizes="114x114" href="icons/icon-114x114.png">
+<link rel="apple-touch-icon" sizes="76x76"   href="icons/icon-76x76.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32"   href="icons/icon-96x96.png">
+
+<!-- ═══ APPLE SPLASH SCREENS ═══ -->
+<link rel="apple-touch-startup-image" href="icons/splash-1284x2778.png" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3)">
+<link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3)">
+<link rel="apple-touch-startup-image" href="icons/splash-828x1792.png"  media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2)">
+<link rel="apple-touch-startup-image" href="icons/splash-1242x2208.png" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3)">
+<link rel="apple-touch-startup-image" href="icons/splash-750x1334.png"  media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)">
+<link rel="apple-touch-startup-image" href="icons/splash-640x1136.png"  media="(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2)">
+
+<!-- ═══ SEO / OG ═══ -->
+<meta name="description" content="Mogusu Kerini — Backend Architect, AI Builder & Data Engineer based in Lusaka, Zambia.">
+<meta property="og:title" content="Mogusu Kerini — Systems Architect">
+<meta property="og:description" content="Backend Architect · AI Builder · Data Engineer">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mogusu Kerini — Systems Architect">
+
+<!-- ═══ FONTS ═══ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════ */
+:root {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --font-hero: 'Bebas Neue', sans-serif;
+  --font-ui:   'Syne', sans-serif;
+  --font-code: 'Space Mono', monospace;
+  --gold: #C9A227;
+  --teal: #17B899;
+  --red:  #E03B3B;
+  /* Safe area insets for notched devices */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  /* Bottom nav height */
+  --nav-h: calc(56px + var(--sab));
+  /* Theme transition */
+  --tt: background 0.45s var(--ease), color 0.45s var(--ease), border-color 0.45s var(--ease);
+}
+
+[data-theme="dark"] {
+  --bg:      #07070C;
+  --surface: #0D0D16;
+  --border:  #1E1E2E;
+  --text:    #E8E6DE;
+  --muted:   #5A5870;
+  --accent:  #C9A227;
+  --card-bg: #0D0D16;
+  --loader-bg: #07070C;
+  --shadow:  rgba(0,0,0,0.6);
+  --ripple:  rgba(201,162,39,0.2);
+}
+[data-theme="light"] {
+  --bg:      #F5F2EC;
+  --surface: #EEEAD9;
+  --border:  #D8D2BC;
+  --text:    #1A1814;
+  --muted:   #8A8270;
+  --accent:  #A07C10;
+  --card-bg: #F5F2EC;
+  --loader-bg: #F5F2EC;
+  --shadow:  rgba(0,0,0,0.12);
+  --ripple:  rgba(160,124,16,0.15);
+}
+
+/* ═══════════════════════════════════════
+   RESET — NATIVE FEEL BASE
+═══════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box; margin: 0; padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior: none;          /* kills iOS bounce globally */
+  height: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
+  height: 100%;
+  transition: var(--tt);
+  /* Prevent content jump when address bar hides on mobile */
+  min-height: 100dvh;
+}
+/* Better default tap target */
+a, button { touch-action: manipulation; }
+/* Prevent text selection on interactive UI chrome */
+.nav-dot, .mnav-btn, #theme-toggle, .work-header, .cta-scroll { user-select: none; -webkit-user-select: none; }
+/* Pixel-perfect on retina */
+canvas { image-rendering: crisp-edges; }
+
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 1px; }
+/* Firefox */
+* { scrollbar-width: thin; scrollbar-color: var(--accent) var(--bg); }
+
+/* ═══════════════════════════════════════
+   CUSTOM CURSOR (desktop only)
+═══════════════════════════════════════ */
+#cursor, #cursor-ring { display: none; }
+@media (pointer: fine) {
+  body { cursor: none; }
+  #cursor {
+    display: block; position: fixed; top: 0; left: 0;
+    width: 8px; height: 8px; background: var(--accent);
+    border-radius: 50%; pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%); will-change: left, top;
+    transition: width 0.3s var(--ease), height 0.3s var(--ease), background 0.3s;
+    mix-blend-mode: multiply;
+  }
+  [data-theme="dark"] #cursor { mix-blend-mode: difference; }
+  #cursor-ring {
+    display: block; position: fixed; top: 0; left: 0;
+    width: 32px; height: 32px;
+    border: 1px solid rgba(201,162,39,0.35); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%); will-change: left, top;
+    transition: width 0.4s var(--ease), height 0.4s var(--ease), opacity 0.3s;
+  }
+}
+
+/* ═══════════════════════════════════════
+   STATUS BAR SPACER (standalone PWA)
+═══════════════════════════════════════ */
+.status-bar-spacer {
+  display: none;
+  height: var(--sat);
+  background: var(--bg);
+  transition: background 0.45s var(--ease);
+}
+@media all and (display-mode: standalone) {
+  .status-bar-spacer { display: block; position: fixed; top: 0; left: 0; right: 0; z-index: 9997; }
+}
+
+/* ═══════════════════════════════════════
+   INSTALL PROMPT BANNER
+═══════════════════════════════════════ */
+#install-banner {
+  position: fixed; bottom: calc(var(--nav-h) + 16px); left: 16px; right: 16px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 16px 20px;
+  display: none; align-items: center; gap: 16px;
+  z-index: 500;
+  box-shadow: 0 8px 32px var(--shadow);
+  animation: slideUpBanner 0.5s var(--ease-bounce) forwards;
+  transition: background 0.45s, border-color 0.45s;
+}
+#install-banner.visible { display: flex; }
+@keyframes slideUpBanner { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.install-icon {
+  width: 48px; height: 48px; border-radius: 12px; overflow: hidden; flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.install-icon img { width: 100%; height: 100%; object-fit: cover; }
+.install-text { flex: 1; min-width: 0; }
+.install-text strong { display: block; font-size: 13px; font-weight: 700; color: var(--text); transition: color 0.45s; }
+.install-text span { font-family: var(--font-code); font-size: 10px; color: var(--muted); letter-spacing: 0.08em; }
+.install-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.btn-install {
+  font-family: var(--font-code); font-size: 10px; letter-spacing: 0.1em;
+  padding: 8px 14px; border: 1px solid var(--accent); background: none; color: var(--accent);
+  cursor: pointer; transition: background 0.3s, color 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-install:active { background: var(--accent); color: var(--bg); }
+.btn-dismiss {
+  font-family: var(--font-code); font-size: 10px; letter-spacing: 0.1em;
+  padding: 8px 12px; border: 1px solid var(--border); background: none; color: var(--muted);
+  cursor: pointer; transition: border-color 0.3s, color 0.3s;
+}
+.btn-dismiss:active { color: var(--text); border-color: var(--text); }
+
+/* ═══════════════════════════════════════
+   THEME TOGGLE (top-right)
+═══════════════════════════════════════ */
+#theme-toggle {
+  position: fixed; top: calc(var(--sat) + 16px); right: max(16px, var(--sar));
+  z-index: 200; width: 48px; height: 26px;
+  background: var(--border); border: 1px solid var(--border); border-radius: 13px;
+  cursor: pointer; transition: background 0.4s, border-color 0.4s;
+  display: flex; align-items: center; padding: 0 3px;
+  -webkit-tap-highlight-color: transparent;
+}
+.toggle-knob {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent); transition: transform 0.4s var(--ease);
+  display: flex; align-items: center; justify-content: center; font-size: 10px;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+[data-theme="light"] .toggle-knob { transform: translateX(22px); }
+[data-theme="dark"]  .toggle-knob { transform: translateX(0); }
+#theme-toggle:active .toggle-knob { transform: translateX(11px) scale(0.9); }
+[data-theme="light"] #theme-toggle:active .toggle-knob { transform: translateX(11px) scale(0.9); }
+#theme-toggle:hover { border-color: var(--accent); }
+
+/* ═══════════════════════════════════════
+   LOADER
+═══════════════════════════════════════ */
+#loader {
+  position: fixed; inset: 0; background: var(--loader-bg);
+  z-index: 9000; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transition: opacity 0.7s var(--ease); padding: 24px;
+}
+#loader.hidden { opacity: 0; pointer-events: none; }
+.loader-inner { width: min(320px, 100%); }
+.loader-bar-wrap { height: 1px; background: var(--border); position: relative; overflow: hidden; margin-bottom: 20px; }
+.loader-bar { position: absolute; inset: 0; background: var(--accent); width: 0%; animation: barFill 2.0s var(--ease) forwards; }
+@keyframes barFill { to { width: 100%; } }
+.loader-text { font-family: var(--font-code); font-size: 11px; color: var(--muted); letter-spacing: 0.1em; line-height: 1.9; }
+.loader-text span { color: var(--accent); }
+.loader-text .line { opacity: 0; animation: fadeIn 0.3s forwards; }
+.loader-text .line:nth-child(1){animation-delay:0.2s}
+.loader-text .line:nth-child(2){animation-delay:0.6s}
+.loader-text .line:nth-child(3){animation-delay:1.0s}
+.loader-text .line:nth-child(4){animation-delay:1.4s}
+.loader-text .line:nth-child(5){animation-delay:1.8s}
+
+/* ═══════════════════════════════════════
+   OFFLINE INDICATOR
+═══════════════════════════════════════ */
+#offline-bar {
+  position: fixed; top: calc(var(--sat) + 8px); left: 50%;
+  transform: translateX(-50%) translateY(-60px);
+  background: var(--red); color: #fff;
+  font-family: var(--font-code); font-size: 10px; letter-spacing: 0.1em;
+  padding: 8px 20px; border-radius: 20px; z-index: 9998;
+  transition: transform 0.4s var(--ease-bounce);
+  white-space: nowrap;
+}
+#offline-bar.show { transform: translateX(-50%) translateY(0); }
+
+/* ═══════════════════════════════════════
+   DESKTOP DOT NAV
+═══════════════════════════════════════ */
+#nav {
+  position: fixed; right: max(28px, var(--sar)); top: 50%;
+  transform: translateY(-50%); z-index: 100;
+  display: none; flex-direction: column; gap: 14px;
+  opacity: 0; transition: opacity 1s 2.8s;
+}
+@media (min-width: 768px) { #nav { display: flex; } }
+#nav.visible { opacity: 1; }
+.nav-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--muted); cursor: pointer;
+  transition: all 0.4s var(--ease); position: relative;
+}
+.nav-dot::after {
+  content: attr(data-label);
+  position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-code); font-size: 10px; color: var(--muted);
+  white-space: nowrap; opacity: 0; transition: opacity 0.3s; letter-spacing: 0.1em;
+  pointer-events: none;
+}
+.nav-dot:hover::after, .nav-dot.active::after { opacity: 1; }
+.nav-dot.active { background: var(--accent); transform: scale(1.6); }
+.nav-dot:hover { background: var(--text); }
+
+/* ═══════════════════════════════════════
+   MOBILE BOTTOM NAV — NATIVE FEEL
+═══════════════════════════════════════ */
+#mobile-nav {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  z-index: 300; padding-bottom: var(--sab);
+  opacity: 0; transition: opacity 1s 2.8s, background 0.45s, border-color 0.45s;
+  /* Frosted glass on iOS */
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+}
+@media (max-width: 767px) { #mobile-nav { display: block; } }
+#mobile-nav.visible { opacity: 1; }
+.mobile-nav-inner { display: flex; align-items: stretch; height: 56px; }
+.mnav-btn {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 5px;
+  background: none; border: none; padding: 8px 4px;
+  cursor: pointer; color: var(--muted);
+  font-family: var(--font-code); font-size: 8px; letter-spacing: 0.1em;
+  text-transform: uppercase; transition: color 0.25s;
+  position: relative; overflow: hidden;
+}
+.mnav-btn:active { background: var(--ripple); }
+.mnav-btn.active { color: var(--accent); }
+.mnav-pip {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: currentColor; transition: transform 0.3s var(--ease-bounce), opacity 0.3s;
+}
+.mnav-btn:not(.active) .mnav-pip { transform: scale(0.6); opacity: 0.5; }
+.mnav-btn.active .mnav-pip { transform: scale(1.3); }
+.mnav-label { line-height: 1; }
+
+/* Ripple effect */
+.ripple {
+  position: absolute; border-radius: 50%;
+  background: var(--ripple);
+  transform: scale(0); animation: rippleAnim 0.5s linear;
+  pointer-events: none;
+}
+@keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+/* ═══════════════════════════════════════
+   BACKGROUND GRID
+═══════════════════════════════════════ */
+#grid-canvas {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  will-change: transform;
+}
+
+/* ═══════════════════════════════════════
+   SECTIONS
+═══════════════════════════════════════ */
+section { position: relative; z-index: 1; min-height: 100dvh; display: flex; align-items: center; }
+
+/* ═══════════════════════════════════════
+   § 01 IDENTITY
+═══════════════════════════════════════ */
+#identity { overflow: hidden; align-items: stretch; }
+.identity-inner {
+  width: 100%; padding: clamp(80px,11vh,120px) clamp(20px,5vw,80px) clamp(90px,11vh,120px);
+  display: grid; grid-template-rows: auto 1fr auto; min-height: 100dvh;
+}
+/* Extra top space in standalone (status bar) */
+@media all and (display-mode: standalone) {
+  .identity-inner { padding-top: calc(clamp(80px,11vh,120px) + var(--sat)); }
+}
+.identity-meta {
+  display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  padding-bottom: clamp(28px,5vh,60px); border-bottom: 1px solid var(--border);
+  opacity: 0; animation: slideUp 1s var(--ease) 2.4s forwards;
+  transition: border-color 0.45s;
+}
+.identity-tag { font-family: var(--font-code); font-size: 11px; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; }
+.identity-tag span { color: var(--accent); }
+.identity-status { display: flex; align-items: center; gap: 8px; font-family: var(--font-code); font-size: 11px; color: var(--muted); }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; flex-shrink: 0; }
+@keyframes pulse { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(23,184,153,0.4)}50%{opacity:.7;box-shadow:0 0 0 6px rgba(23,184,153,0)} }
+.identity-hero { display: flex; flex-direction: column; justify-content: center; padding: clamp(20px,4vh,40px) 0; }
+.identity-name {
+  font-family: var(--font-hero);
+  font-size: clamp(68px, 14vw, 180px);
+  line-height: 0.9; letter-spacing: -0.02em; overflow: hidden; color: var(--text); transition: color 0.45s;
+}
+.name-line { display: block; transform: translateY(110%); animation: slideUp2 1.2s var(--ease) forwards; }
+.name-line:nth-child(1){animation-delay:2.5s}
+.name-line:nth-child(2){animation-delay:2.65s; color:var(--accent);}
+.identity-descriptor { margin-top: clamp(14px,3vh,32px); display: flex; align-items: center; gap: 16px; opacity: 0; animation: fadeIn 1s 3.0s forwards; flex-wrap: wrap; }
+.desc-line { width: 32px; height: 1px; background: var(--accent); flex-shrink: 0; }
+.desc-roles { font-family: var(--font-code); font-size: clamp(10px,2.2vw,13px); color: var(--muted); letter-spacing: 0.05em; line-height: 1.6; }
+.desc-roles em { color: var(--text); font-style: normal; transition: color 0.45s; }
+.identity-bottom {
+  display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+  padding-top: clamp(24px,4vh,60px); border-top: 1px solid var(--border);
+  opacity: 0; animation: slideUp 1s var(--ease) 3.2s forwards; transition: border-color 0.45s;
+}
+.coord { font-family: var(--font-code); font-size: 10px; color: var(--muted); line-height: 1.8; letter-spacing: 0.08em; }
+.cta-scroll { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-decoration: none; color: var(--muted); font-family: var(--font-code); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s; }
+.cta-scroll:hover, .cta-scroll:focus { color: var(--accent); }
+.scroll-arrow { width: 1px; height: 40px; background: linear-gradient(to bottom,var(--accent),transparent); animation: scrollArrow 2s ease infinite 4s; }
+@keyframes scrollArrow { 0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(0.5);opacity:0.4} }
+
+/* ═══════════════════════════════════════
+   § 02 AXIOM
+═══════════════════════════════════════ */
+#axiom { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); transition: background 0.45s, border-color 0.45s; }
+.axiom-inner { padding: clamp(60px,10vh,120px) clamp(20px,5vw,80px); max-width: 1200px; margin: 0 auto; width: 100%; }
+.section-label { font-family: var(--font-code); font-size: 10px; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 40px; display: flex; align-items: center; gap: 14px; }
+.section-label::before { content:''; display:block; width:20px; height:1px; background:var(--accent); flex-shrink:0; }
+.axiom-statement { font-family: var(--font-hero); font-size: clamp(36px,7vw,88px); line-height: 1.05; color: var(--text); transition: color 0.45s; }
+.axiom-statement .aw { color: var(--accent); }
+.axiom-statement .ghost { color: var(--border); transition: color 0.45s; }
+.axiom-sub { margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 12px; }
+.axiom-pill {
+  padding: 16px 18px; border: 1px solid var(--border);
+  font-family: var(--font-code); font-size: 12px; color: var(--muted); letter-spacing: 0.04em;
+  transition: border-color 0.3s, color 0.3s, background 0.45s; position: relative; overflow: hidden; background: var(--bg);
+}
+.axiom-pill::before { content:''; position:absolute; inset:0; background:var(--accent); transform:translateX(-101%); transition:transform 0.4s var(--ease); opacity:0.07; }
+.axiom-pill:hover { border-color: var(--accent); color: var(--text); }
+.axiom-pill:hover::before, .axiom-pill:active::before { transform: translateX(0); }
+.axiom-pill:active { border-color: var(--accent); color: var(--text); }
+.axiom-pill strong { display:block; color:var(--text); font-family:var(--font-ui); font-weight:700; margin-bottom:4px; font-size:13px; transition:color 0.45s; }
+
+/* ═══════════════════════════════════════
+   § 03 CAPABILITIES
+═══════════════════════════════════════ */
+#capabilities { align-items: flex-start; padding: clamp(60px,10vh,120px) 0; }
+.cap-inner { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px,5vw,80px); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: clamp(32px,5vh,64px); flex-wrap: wrap; gap: 8px; }
+.section-num { font-family: var(--font-code); font-size: 10px; color: var(--accent); letter-spacing: 0.2em; }
+.section-title { font-family: var(--font-hero); font-size: clamp(32px,5vw,64px); color: var(--text); letter-spacing: 0.02em; transition: color 0.45s; }
+.cap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1px; background: var(--border); transition: background 0.45s; }
+.cap-card {
+  background: var(--bg); padding: clamp(22px,3vw,36px); position: relative; overflow: hidden;
+  transition: background 0.35s, var(--tt);
+  /* Native-feel active state */
+  -webkit-tap-highlight-color: transparent;
+}
+.cap-card::after { content:''; position:absolute; bottom:0; left:0; width:0%; height:2px; background:var(--accent); transition:width 0.5s var(--ease); }
+.cap-card:hover, .cap-card:focus-within { background: var(--surface); }
+.cap-card:hover::after, .cap-card:active::after { width: 100%; }
+.cap-card:active { background: var(--surface); transform: scale(0.995); }
+.cap-card-num { font-family: var(--font-code); font-size: 10px; color: var(--muted); letter-spacing: 0.15em; margin-bottom: 14px; }
+.cap-card-title { font-family: var(--font-ui); font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; transition: color 0.45s; }
+.cap-card-desc { font-size: 12px; color: var(--muted); line-height: 1.7; }
+.cap-bar { margin-top: 16px; height: 1px; background: var(--border); position: relative; transition: background 0.45s; }
+.cap-bar-fill { position: absolute; top:0; left:0; bottom:0; background: var(--accent); width: 0%; transition: width 1.4s var(--ease); }
+.cap-card.in-view .cap-bar-fill { width: var(--fill); }
+.cap-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.cap-tag { font-family: var(--font-code); font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 4px 8px; letter-spacing: 0.08em; transition: border-color 0.3s, color 0.3s, var(--tt); }
+.cap-card:hover .cap-tag, .cap-card:active .cap-tag { border-color: rgba(201,162,39,0.4); color: var(--text); }
+
+.constellation-wrap { position: relative; height: clamp(220px,40vw,400px); margin-top: 60px; border: 1px solid var(--border); overflow: hidden; background: var(--surface); transition: background 0.45s, border-color 0.45s; border-radius: 2px; }
+.constellation-label { position: absolute; top: 14px; left: 18px; font-family: var(--font-code); font-size: 10px; color: var(--muted); letter-spacing: 0.15em; z-index: 2; pointer-events: none; }
+#constellation-canvas { width: 100%; height: 100%; display: block; }
+
+/* ═══════════════════════════════════════
+   § 04 WORKS
+═══════════════════════════════════════ */
+#works { align-items: flex-start; padding: clamp(60px,10vh,120px) 0; background: var(--surface); border-top: 1px solid var(--border); transition: background 0.45s, border-color 0.45s; }
+.works-inner { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px,5vw,80px); }
+.work-item { border-bottom: 1px solid var(--border); overflow: hidden; transition: border-color 0.45s; }
+.work-item:first-child { border-top: 1px solid var(--border); }
+.work-header {
+  display: grid; grid-template-columns: 44px 1fr auto auto;
+  align-items: center; gap: 14px;
+  padding: clamp(18px,3vh,28px) 0; cursor: pointer;
+  transition: padding 0.35s var(--ease), background 0.2s;
+  border-radius: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 640px) { .work-header { grid-template-columns: 72px 1fr auto auto; gap: 24px; } }
+.work-item:active .work-header { background: var(--ripple); }
+.work-index { font-family: var(--font-code); font-size: 10px; color: var(--muted); letter-spacing: 0.1em; }
+.work-name { font-family: var(--font-ui); font-size: clamp(15px,2.8vw,26px); font-weight: 700; color: var(--text); transition: color 0.25s; line-height: 1.2; }
+.work-item:hover .work-name, .work-item.open .work-name { color: var(--accent); }
+.work-type { font-family: var(--font-code); font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-align: right; text-transform: uppercase; display: none; }
+@media (min-width: 640px) { .work-type { display: block; } }
+.work-arrow { font-size: 22px; color: var(--muted); transition: transform 0.4s var(--ease), color 0.25s; font-family: var(--font-code); line-height: 1; }
+.work-item:hover .work-arrow, .work-item.open .work-arrow { color: var(--accent); }
+.work-item.open .work-arrow { transform: rotate(45deg); }
+.work-body { max-height: 0; overflow: hidden; transition: max-height 0.6s var(--ease); }
+.work-item.open .work-body { max-height: 800px; }
+.work-content { padding: 0 0 28px; display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 640px) { .work-content { grid-template-columns: 1fr 1fr; gap: 36px; } }
+.work-desc { font-size: 13px; color: var(--muted); line-height: 1.8; }
+.work-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.metric { padding: 14px; border: 1px solid var(--border); background: var(--bg); transition: background 0.45s, border-color 0.45s; border-radius: 2px; }
+.metric-val { font-family: var(--font-hero); font-size: 24px; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+.metric-label { font-family: var(--font-code); font-size: 9px; color: var(--muted); letter-spacing: 0.08em; }
+.work-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tech-badge { font-family: var(--font-code); font-size: 10px; color: var(--teal); border: 1px solid rgba(23,184,153,0.3); padding: 4px 10px; letter-spacing: 0.08em; }
+[data-theme="light"] .tech-badge { color: #0B6B59; border-color: rgba(23,184,153,0.45); }
+
+/* ═══════════════════════════════════════
+   § 05 PHILOSOPHY
+═══════════════════════════════════════ */
+#philosophy { border-top: 1px solid var(--border); transition: border-color 0.45s; }
+.phil-inner {
+  padding: clamp(60px,10vh,120px) clamp(20px,5vw,80px);
+  max-width: 1200px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr; gap: 48px; align-items: start;
+}
+@media (min-width: 768px) { .phil-inner { grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; } }
+.phil-principles { display: flex; flex-direction: column; gap: 28px; margin-top: 40px; }
+.principle { display: grid; grid-template-columns: 34px 1fr; gap: 16px; align-items: flex-start; opacity: 0; transform: translateX(-20px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.principle.in-view { opacity: 1; transform: translateX(0); }
+.principle:nth-child(2){transition-delay:0.1s}
+.principle:nth-child(3){transition-delay:0.2s}
+.principle:nth-child(4){transition-delay:0.3s}
+.principle-num { font-family: var(--font-code); font-size: 10px; color: var(--accent); letter-spacing: 0.1em; padding-top: 2px; }
+.principle-text strong { display: block; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 5px; transition: color 0.45s; }
+.principle-text p { font-size: 12px; color: var(--muted); line-height: 1.7; }
+.phil-quote { font-family: var(--font-hero); font-size: clamp(24px,3.5vw,46px); line-height: 1.15; color: var(--text); padding: clamp(22px,3vw,40px); border: 1px solid var(--border); position: relative; transition: color 0.45s, border-color 0.45s; }
+.phil-quote::before { content:'"'; position:absolute; top:-18px; left:18px; font-size:68px; color:var(--accent); line-height:1; font-family:serif; }
+.phil-quote .hl { color: var(--accent); }
+.phil-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 1px; background: var(--border); transition: background 0.45s; }
+.phil-stat { background: var(--surface); padding: 20px; text-align: center; transition: background 0.45s; }
+.phil-stat-num { font-family: var(--font-hero); font-size: 36px; color: var(--accent); line-height: 1; display: block; }
+.phil-stat-label { font-family: var(--font-code); font-size: 9px; color: var(--muted); letter-spacing: 0.1em; margin-top: 5px; }
+
+/* ═══════════════════════════════════════
+   § 06 SIGNAL
+═══════════════════════════════════════ */
+#signal { background: var(--surface); border-top: 1px solid var(--border); transition: background 0.45s, border-color 0.45s; }
+.signal-inner { padding: clamp(60px,10vh,120px) clamp(20px,5vw,80px); max-width: 1200px; margin: 0 auto; width: 100%; }
+.signal-top { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 32px; margin-bottom: clamp(40px,6vh,80px); padding-bottom: clamp(28px,4vh,48px); border-bottom: 1px solid var(--border); transition: border-color 0.45s; }
+.signal-headline { font-family: var(--font-hero); font-size: clamp(52px,9vw,120px); line-height: 0.95; color: var(--text); transition: color 0.45s; }
+.signal-headline span { color: var(--accent); }
+.signal-context { max-width: 280px; }
+.signal-context p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.signal-links { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--border); transition: background 0.45s; }
+@media (min-width: 600px) { .signal-links { grid-template-columns: 1fr 1fr 1fr; } }
+.signal-link {
+  background: var(--bg); padding: clamp(20px,3vw,32px); text-decoration: none; color: var(--text);
+  display: flex; flex-direction: column; gap: 10px;
+  transition: background 0.25s, var(--tt); position: relative; overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.signal-link::after { content:'↗'; position:absolute; top:18px; right:18px; font-size:14px; color:var(--muted); transition:all 0.35s var(--ease); }
+.signal-link:hover, .signal-link:focus { background: var(--surface); }
+.signal-link:hover::after { transform: translate(4px,-4px); color: var(--accent); }
+.signal-link:active { background: var(--surface); }
+.signal-link-label { font-family: var(--font-code); font-size: 10px; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; }
+.signal-link-val { font-size: 14px; font-weight: 600; color: var(--text); transition: color 0.25s; word-break: break-all; }
+.signal-link:hover .signal-link-val, .signal-link:active .signal-link-val { color: var(--accent); }
+.signal-footer { margin-top: clamp(32px,5vh,64px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 28px; border-top: 1px solid var(--border); transition: border-color 0.45s; }
+.footer-id, .footer-copy { font-family: var(--font-code); font-size: 10px; color: var(--muted); letter-spacing: 0.08em; }
+.footer-id span { color: var(--accent); }
+
+/* ═══════════════════════════════════════
+   ANIMATIONS & SCROLL REVEALS
+═══════════════════════════════════════ */
+@keyframes fadeIn  { from{opacity:0}to{opacity:1} }
+@keyframes slideUp { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)} }
+@keyframes slideUp2{ from{transform:translateY(110%)}to{transform:translateY(0)} }
+.reveal { opacity:0; transform:translateY(24px); transition:opacity 0.75s var(--ease),transform 0.75s var(--ease); }
+.reveal.in-view { opacity:1; transform:translateY(0); }
+.reveal-d1{transition-delay:0.1s}.reveal-d2{transition-delay:0.2s}.reveal-d3{transition-delay:0.3s}
+
+/* Mobile extra padding for bottom nav */
+@media (max-width: 767px) {
+  #signal .signal-inner { padding-bottom: calc(clamp(60px,10vh,120px) + var(--nav-h) + 20px); }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Status bar spacer (standalone mode) -->
+<div class="status-bar-spacer"></div>
+
+<!-- Custom cursor (desktop) -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Background grid -->
+<canvas id="grid-canvas"></canvas>
+
+<!-- Offline indicator -->
+<div id="offline-bar">⚡ OFFLINE — CACHED VERSION</div>
+
+<!-- Theme toggle -->
+<button id="theme-toggle" aria-label="Toggle light/dark mode">
+  <div class="toggle-knob">☀️</div>
+</button>
+
+<!-- Install banner -->
+<div id="install-banner">
+  <div class="install-icon"><img src="icons/icon-96x96.png" alt="MK System"></div>
+  <div class="install-text">
+    <strong>Add to Home Screen</strong>
+    <span>INSTALL · NATIVE APP EXPERIENCE</span>
+  </div>
+  <div class="install-actions">
+    <button class="btn-install" id="install-btn">INSTALL</button>
+    <button class="btn-dismiss" id="dismiss-btn">✕</button>
+  </div>
+</div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+    <div class="loader-text">
+      <div class="line">$ <span>init</span> portfolio.system</div>
+      <div class="line">▸ Loading modules...</div>
+      <div class="line">▸ Compiling skill matrices...</div>
+      <div class="line">▸ Establishing connection...</div>
+      <div class="line">▸ <span>System ready.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Desktop dot nav -->
+<nav id="nav" aria-label="Section navigation">
+  <div class="nav-dot active" data-target="identity" data-label="IDENTITY" role="button" tabindex="0"></div>
+  <div class="nav-dot" data-target="axiom"        data-label="AXIOM"      role="button" tabindex="0"></div>
+  <div class="nav-dot" data-target="capabilities" data-label="SKILLS"     role="button" tabindex="0"></div>
+  <div class="nav-dot" data-target="works"        data-label="WORKS"      role="button" tabindex="0"></div>
+  <div class="nav-dot" data-target="philosophy"   data-label="PHILOSOPHY" role="button" tabindex="0"></div>
+  <div class="nav-dot" data-target="signal"       data-label="CONTACT"    role="button" tabindex="0"></div>
+</nav>
+
+<!-- Mobile bottom nav -->
+<nav id="mobile-nav" aria-label="Mobile navigation">
+  <div class="mobile-nav-inner">
+    <button class="mnav-btn active" data-target="identity"><div class="mnav-pip"></div><span class="mnav-label">HOME</span></button>
+    <button class="mnav-btn" data-target="axiom"><div class="mnav-pip"></div><span class="mnav-label">AXIOM</span></button>
+    <button class="mnav-btn" data-target="capabilities"><div class="mnav-pip"></div><span class="mnav-label">SKILLS</span></button>
+    <button class="mnav-btn" data-target="works"><div class="mnav-pip"></div><span class="mnav-label">WORKS</span></button>
+    <button class="mnav-btn" data-target="philosophy"><div class="mnav-pip"></div><span class="mnav-label">ETHOS</span></button>
+    <button class="mnav-btn" data-target="signal"><div class="mnav-pip"></div><span class="mnav-label">CONTACT</span></button>
+  </div>
+</nav>
+
+<!-- ══════ § 01 IDENTITY ══════ -->
+<section id="identity">
+  <div class="identity-inner">
+    <div class="identity-meta">
+      <div class="identity-tag">MK_SYSTEM <span>v2.5.1</span></div>
+      <div class="identity-status"><span class="status-dot"></span>AVAILABLE FOR HIRE</div>
+    </div>
+    <div class="identity-hero">
+      <div class="identity-name">
+        <span class="name-line">MOGUSU</span>
+        <span class="name-line">KERINI</span>
+      </div>
+      <div class="identity-descriptor">
+        <div class="desc-line"></div>
+        <div class="desc-roles"><em>Backend Architect</em> — <em>AI Builder</em> — Data Engineer</div>
+      </div>
+    </div>
+    <div class="identity-bottom">
+      <div class="coord">
+        <div>LAT −15.4167 / LNG 28.2833 / LUSAKA, ZM</div>
+        <div>PYTHON · DJANGO · POSTGRESQL · CELERY · DOCKER</div>
+      </div>
+      <a href="#axiom" class="cta-scroll"><span>SCROLL</span><div class="scroll-arrow"></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ § 02 AXIOM ══════ -->
+<section id="axiom">
+  <div class="axiom-inner">
+    <div class="section-label">Core Axiom</div>
+    <div class="axiom-statement reveal">
+      I don't write code.<br>
+      I <span class="aw">architect systems</span><br>
+      that <span class="ghost">outlive</span><br>
+      their constraints.
+    </div>
+    <div class="axiom-sub reveal reveal-d2">
+      <div class="axiom-pill"><strong>Systems Thinking</strong>Every component is a contract. Every API is a promise.</div>
+      <div class="axiom-pill"><strong>Data Integrity</strong>100% migration accuracy. Zero tolerance for data loss.</div>
+      <div class="axiom-pill"><strong>Automation First</strong>If it runs twice, it should run itself.</div>
+      <div class="axiom-pill"><strong>AI-Native Design</strong>Intelligence embedded at the foundation, not bolted on.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ § 03 CAPABILITIES ══════ -->
+<section id="capabilities">
+  <div class="cap-inner">
+    <div class="section-head reveal">
+      <span class="section-num">§ 03</span>
+      <h2 class="section-title">CAPABILITY MATRIX</h2>
+    </div>
+    <div class="cap-grid">
+      <div class="cap-card reveal" style="--fill:92%">
+        <div class="cap-card-num">01 / CORE</div>
+        <div class="cap-card-title">Backend Architecture</div>
+        <div class="cap-card-desc">Scalable systems with clean API contracts and production-grade reliability.</div>
+        <div class="cap-bar"><div class="cap-bar-fill"></div></div>
+        <div class="cap-stack"><span class="cap-tag">Python</span><span class="cap-tag">Django</span><span class="cap-tag">PostgreSQL</span><span class="cap-tag">REST APIs</span><span class="cap-tag">Node.js</span></div>
+      </div>
+      <div class="cap-card reveal reveal-d1" style="--fill:85%">
+        <div class="cap-card-num">02 / ASYNC</div>
+        <div class="cap-card-title">Data Pipelines & Automation</div>
+        <div class="cap-card-desc">High-throughput async flows, scraping infrastructure, and fault-tolerant queuing.</div>
+        <div class="cap-bar"><div class="cap-bar-fill"></div></div>
+        <div class="cap-stack"><span class="cap-tag">Celery</span><span class="cap-tag">Redis</span><span class="cap-tag">Web Scraping</span><span class="cap-tag">ETL</span></div>
+      </div>
+      <div class="cap-card reveal reveal-d2" style="--fill:78%">
+        <div class="cap-card-num">03 / AI</div>
+        <div class="cap-card-title">Machine Learning & Intelligent Systems</div>
+        <div class="cap-card-desc">Predictive models and pattern detection engines that convert data into intelligence.</div>
+        <div class="cap-bar"><div class="cap-bar-fill"></div></div>
+        <div class="cap-stack"><span class="cap-tag">ML Models</span><span class="cap-tag">Fraud Detection</span><span class="cap-tag">Algorithm Design</span></div>
+      </div>
+      <div class="cap-card reveal reveal-d1" style="--fill:80%">
+        <div class="cap-card-num">04 / INFRA</div>
+        <div class="cap-card-title">Infrastructure & DevOps</div>
+        <div class="cap-card-desc">Cloud deployments with containerization, CI/CD, and Linux server management.</div>
+        <div class="cap-bar"><div class="cap-bar-fill"></div></div>
+        <div class="cap-stack"><span class="cap-tag">Docker</span><span class="cap-tag">Azure</span><span class="cap-tag">Linux</span><span class="cap-tag">CI/CD</span></div>
+      </div>
+      <div class="cap-card reveal reveal-d2" style="--fill:70%">
+        <div class="cap-card-num">05 / FULL</div>
+        <div class="cap-card-title">Full-Stack & Product Layer</div>
+        <div class="cap-card-desc">Bridging backend depth with user-facing surfaces across web and mobile.</div>
+        <div class="cap-bar"><div class="cap-bar-fill"></div></div>
+        <div class="cap-stack"><span class="cap-tag">Vue.js</span><span class="cap-tag">Flutter</span><span class="cap-tag">Laravel</span><span class="cap-tag">Firebase</span></div>
+      </div>
+      <div class="cap-card reveal reveal-d3" style="--fill:88%">
+        <div class="cap-card-num">06 / DATA</div>
+        <div class="cap-card-title">Database Engineering</div>
+        <div class="cap-card-desc">Complex data models, large-scale migrations with 100% integrity, query optimization.</div>
+        <div class="cap-bar"><div class="cap-bar-fill"></div></div>
+        <div class="cap-stack"><span class="cap-tag">PostgreSQL</span><span class="cap-tag">SQL</span><span class="cap-tag">MongoDB</span><span class="cap-tag">Migrations</span></div>
+      </div>
+    </div>
+    <div class="constellation-wrap reveal">
+      <div class="constellation-label">SKILL TOPOLOGY — INTERACT TO EXPLORE</div>
+      <canvas id="constellation-canvas"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ § 04 WORKS ══════ -->
+<section id="works">
+  <div class="works-inner">
+    <div class="section-head reveal">
+      <span class="section-num">§ 04</span>
+      <h2 class="section-title">SELECTED WORKS</h2>
+    </div>
+    <div class="works-list">
+
+      <div class="work-item reveal">
+        <div class="work-header">
+          <span class="work-index">01</span>
+          <span class="work-name">Fraud Detection Engine</span>
+          <span class="work-type">ML · Python · Insurance</span>
+          <span class="work-arrow">+</span>
+        </div>
+        <div class="work-body"><div class="work-content">
+          <div>
+            <p class="work-desc">A Python ML system detecting fraudulent insurance claims via behavioral and statistical pattern analysis. Assigns risk scores, reducing financial exposure across the entire claims pipeline.</p>
+            <div class="work-tech"><span class="tech-badge">Python</span><span class="tech-badge">Scikit-learn</span><span class="tech-badge">Pandas</span><span class="tech-badge">PostgreSQL</span></div>
+          </div>
+          <div>
+            <div class="work-metrics">
+              <div class="metric"><div class="metric-val">ML</div><div class="metric-label">AI SCORING</div></div>
+              <div class="metric"><div class="metric-val">AUTO</div><div class="metric-label">CLAIM TRIAGE</div></div>
+              <div class="metric"><div class="metric-val">↓</div><div class="metric-label">FRAUD EXPOSURE</div></div>
+              <div class="metric"><div class="metric-val">∞</div><div class="metric-label">SCALABLE</div></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="work-item reveal reveal-d1">
+        <div class="work-header">
+          <span class="work-index">02</span>
+          <span class="work-name">Telehealth Triage AI</span>
+          <span class="work-type">Algorithm · Healthcare</span>
+          <span class="work-arrow">+</span>
+        </div>
+        <div class="work-body"><div class="work-content">
+          <div>
+            <p class="work-desc">Symptom analysis algorithm grading patient urgency and routing critical cases for a telehealth platform. Prevents bottlenecks and ensures high-risk patients receive immediate attention.</p>
+            <div class="work-tech"><span class="tech-badge">Python</span><span class="tech-badge">Django</span><span class="tech-badge">Decision Trees</span><span class="tech-badge">REST API</span></div>
+          </div>
+          <div>
+            <div class="work-metrics">
+              <div class="metric"><div class="metric-val">3</div><div class="metric-label">URGENCY TIERS</div></div>
+              <div class="metric"><div class="metric-val">&lt;1s</div><div class="metric-label">TRIAGE SPEED</div></div>
+              <div class="metric"><div class="metric-val">↑</div><div class="metric-label">PRIORITY</div></div>
+              <div class="metric"><div class="metric-val">API</div><div class="metric-label">READY</div></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="work-item reveal reveal-d2">
+        <div class="work-header">
+          <span class="work-index">03</span>
+          <span class="work-name">Upload Hub — File Microservice</span>
+          <span class="work-type">Microservice · Cloud</span>
+          <span class="work-arrow">+</span>
+        </div>
+        <div class="work-body"><div class="work-content">
+          <div>
+            <p class="work-desc">Secure cloud-native microservice for upload, search, retrieval, and archival across remote storage. Enterprise-grade with RBAC, version control, and audit logging as first-class architectural concerns.</p>
+            <div class="work-tech"><span class="tech-badge">Python</span><span class="tech-badge">Django</span><span class="tech-badge">Azure</span><span class="tech-badge">Docker</span></div>
+          </div>
+          <div>
+            <div class="work-metrics">
+              <div class="metric"><div class="metric-val">🔒</div><div class="metric-label">SECURE</div></div>
+              <div class="metric"><div class="metric-val">RBAC</div><div class="metric-label">ACCESS CONTROL</div></div>
+              <div class="metric"><div class="metric-val">LOG</div><div class="metric-label">AUDIT TRAIL</div></div>
+              <div class="metric"><div class="metric-val">∞</div><div class="metric-label">SCALE READY</div></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="work-item reveal reveal-d1">
+        <div class="work-header">
+          <span class="work-index">04</span>
+          <span class="work-name">University ERP — SIS / LMS / HR</span>
+          <span class="work-type">Enterprise · Multi-Module</span>
+          <span class="work-arrow">+</span>
+        </div>
+        <div class="work-body"><div class="work-content">
+          <div>
+            <p class="work-desc">Core backend for a 3-module enterprise ERP spanning Student Info, Learning Management, and HR. Architected for complex relational data, concurrent access, and strict RBAC across all stakeholders.</p>
+            <div class="work-tech"><span class="tech-badge">Django</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">RBAC</span><span class="tech-badge">Node.js</span></div>
+          </div>
+          <div>
+            <div class="work-metrics">
+              <div class="metric"><div class="metric-val">3</div><div class="metric-label">ERP MODULES</div></div>
+              <div class="metric"><div class="metric-val">RBAC</div><div class="metric-label">ROLE SYSTEM</div></div>
+              <div class="metric"><div class="metric-val">SaaS</div><div class="metric-label">MULTI-TENANT</div></div>
+              <div class="metric"><div class="metric-val">↑</div><div class="metric-label">SCALE</div></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="work-item reveal reveal-d2">
+        <div class="work-header">
+          <span class="work-index">05</span>
+          <span class="work-name">HRISA — Human Resource System</span>
+          <span class="work-type">Django · Payroll</span>
+          <span class="work-arrow">+</span>
+        </div>
+        <div class="work-body"><div class="work-content">
+          <div>
+            <p class="work-desc">Full employee lifecycle platform — complex payroll computation, leave tracking, and multi-format reporting. Built around strict payroll compliance rules and workforce analytics at scale.</p>
+            <div class="work-tech"><span class="tech-badge">Django</span><span class="tech-badge">Python</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">Payroll Engine</span></div>
+          </div>
+          <div>
+            <div class="work-metrics">
+              <div class="metric"><div class="metric-val">∑</div><div class="metric-label">PAYROLL LOGIC</div></div>
+              <div class="metric"><div class="metric-val">360°</div><div class="metric-label">EMPLOYEE VIEW</div></div>
+              <div class="metric"><div class="metric-val">PDF</div><div class="metric-label">AUTO REPORTS</div></div>
+              <div class="metric"><div class="metric-val">↑</div><div class="metric-label">ACCURACY</div></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════ § 05 PHILOSOPHY ══════ -->
+<section id="philosophy">
+  <div class="phil-inner">
+    <div>
+      <div class="section-label reveal">Design Philosophy</div>
+      <div class="phil-principles">
+        <div class="principle"><span class="principle-num">01</span><div class="principle-text"><strong>Systems over Features</strong><p>Great engineers design systems that make the right features inevitable.</p></div></div>
+        <div class="principle"><span class="principle-num">02</span><div class="principle-text"><strong>Automation as a Default</strong><p>Every manual process is a liability. Automation is the starting assumption.</p></div></div>
+        <div class="principle"><span class="principle-num">03</span><div class="principle-text"><strong>Data Integrity is Non-Negotiable</strong><p>Corrupted data corrupts decisions. 100% integrity is the only standard.</p></div></div>
+        <div class="principle"><span class="principle-num">04</span><div class="principle-text"><strong>Intelligence Embedded, Not Bolted On</strong><p>AI is an architectural decision made at the foundation, not a feature you add.</p></div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="phil-quote">The best <span class="hl">systems</span> are invisible. You only notice them when they're <span class="hl">gone.</span></div>
+      <div class="phil-stats">
+        <div class="phil-stat"><span class="phil-stat-num" data-count="100">0</span>%<div class="phil-stat-label">DATA INTEGRITY</div></div>
+        <div class="phil-stat"><span class="phil-stat-num" data-count="2">0</span>+<div class="phil-stat-label">YEARS BUILDING</div></div>
+        <div class="phil-stat"><span class="phil-stat-num" data-count="8">0</span>+<div class="phil-stat-label">SYSTEMS SHIPPED</div></div>
+        <div class="phil-stat"><span class="phil-stat-num" data-count="3">0</span><div class="phil-stat-label">ACTIVE ROLES</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ § 06 SIGNAL ══════ -->
+<section id="signal">
+  <div class="signal-inner">
+    <div class="signal-top reveal">
+      <div class="signal-headline">LET'S<br><span>BUILD.</span></div>
+      <div class="signal-context"><p>Available for backend engineering, data pipeline architecture, and AI system integration. Remote-first. Open to international opportunities.</p></div>
+    </div>
+    <div class="signal-links reveal reveal-d2">
+      <a href="mailto:Mogusukerini7@gmail.com" class="signal-link">
+        <span class="signal-link-label">EMAIL</span>
+        <span class="signal-link-val">Mogusukerini7@gmail.com</span>
+      </a>
+      <a href="tel:+260770793091" class="signal-link">
+        <span class="signal-link-label">MOBILE</span>
+        <span class="signal-link-val">+260 770 793 091</span>
+      </a>
+      <div class="signal-link">
+        <span class="signal-link-label">LOCATION</span>
+        <span class="signal-link-val">Lusaka, Zambia</span>
+      </div>
+    </div>
+    <div class="signal-footer reveal reveal-d3">
+      <div class="footer-id">MK_SYSTEM — <span>BSc Software Engineering, UNZA</span></div>
+      <div class="footer-copy">© 2025 Mogusu Kerini</div>
+    </div>
+  </div>
+</section>
+
+<script>
+'use strict';
+/* ═══════════════════════════════════════════
+   THEME
+═══════════════════════════════════════════ */
+const html = document.documentElement;
+const themeMeta = document.getElementById('theme-meta');
+const themeBtn  = document.getElementById('theme-toggle');
+const knob      = themeBtn.querySelector('.toggle-knob');
+
+function setTheme(t) {
+  html.setAttribute('data-theme', t);
+  knob.textContent = t === 'dark' ? '☀️' : '🌙';
+  const color = t === 'dark' ? '#07070C' : '#F5F2EC';
+  themeMeta.setAttribute('content', color);
+  document.querySelector('meta[name="msapplication-TileColor"]').setAttribute('content', color);
+  try { localStorage.setItem('mk-theme', t); } catch(e) {}
+}
+themeBtn.addEventListener('click', () => setTheme(html.dataset.theme === 'dark' ? 'light' : 'dark'));
+try {
+  const saved = localStorage.getItem('mk-theme');
+  setTheme(saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+} catch { setTheme('dark'); }
+
+/* ═══════════════════════════════════════════
+   SERVICE WORKER
+═══════════════════════════════════════════ */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('[PWA] SW registered:', reg.scope))
+      .catch(err => console.warn('[PWA] SW failed:', err));
+  });
+}
+
+/* ═══════════════════════════════════════════
+   INSTALL PROMPT
+═══════════════════════════════════════════ */
+let deferredInstall = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstall = e;
+  try { if (localStorage.getItem('mk-installed')) return; } catch(e) {}
+  setTimeout(() => document.getElementById('install-banner').classList.add('visible'), 4000);
+});
+document.getElementById('install-btn').addEventListener('click', async () => {
+  document.getElementById('install-banner').classList.remove('visible');
+  if (!deferredInstall) return;
+  deferredInstall.prompt();
+  const { outcome } = await deferredInstall.userChoice;
+  if (outcome === 'accepted') try { localStorage.setItem('mk-installed', '1'); } catch(e) {}
+  deferredInstall = null;
+});
+document.getElementById('dismiss-btn').addEventListener('click', () => {
+  document.getElementById('install-banner').classList.remove('visible');
+  try { localStorage.setItem('mk-dismissed', Date.now()); } catch(e) {}
+});
+window.addEventListener('appinstalled', () => {
+  document.getElementById('install-banner').classList.remove('visible');
+  try { localStorage.setItem('mk-installed', '1'); } catch(e) {}
+  console.log('[PWA] App installed!');
+});
+
+/* ═══════════════════════════════════════════
+   OFFLINE INDICATOR
+═══════════════════════════════════════════ */
+const offlineBar = document.getElementById('offline-bar');
+function updateOnline() {
+  offlineBar.classList.toggle('show', !navigator.onLine);
+}
+window.addEventListener('online',  updateOnline);
+window.addEventListener('offline', updateOnline);
+
+/* ═══════════════════════════════════════════
+   CURSOR (desktop)
+═══════════════════════════════════════════ */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx=0, my=0, rx=0, ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+(function animCursor() {
+  if (cursor && ring) {
+    cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+    rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  }
+  requestAnimationFrame(animCursor);
+})();
+
+/* ═══════════════════════════════════════════
+   LOADER
+═══════════════════════════════════════════ */
+setTimeout(() => {
+  document.getElementById('loader').classList.add('hidden');
+  document.getElementById('nav').classList.add('visible');
+  document.getElementById('mobile-nav').classList.add('visible');
+}, 2600);
+
+/* ═══════════════════════════════════════════
+   BACKGROUND GRID
+═══════════════════════════════════════════ */
+(function() {
+  const c = document.getElementById('grid-canvas');
+  const ctx = c.getContext('2d');
+  let W, H, mX=0, mY=0, t=0;
+  const isMobile = window.innerWidth < 640;
+  const SP = isMobile ? 44 : 60;
+
+  function resize() { W=c.width=window.innerWidth; H=c.height=window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+  document.addEventListener('mousemove', e => { mX=e.clientX; mY=e.clientY; });
+
+  function getThemeColors() {
+    return html.dataset.theme === 'light'
+      ? { line:'rgba(0,0,0,0.05)', dot:[160,124,16] }
+      : { line:'rgba(255,255,255,0.035)', dot:[201,162,39] };
+  }
+
+  // Skip some columns/rows on mobile for performance
+  const skip = isMobile ? 2 : 1;
+
+  function draw() {
+    ctx.clearRect(0,0,W,H); t+=0.003;
+    const {line,dot} = getThemeColors();
+    const cols=Math.ceil(W/SP)+2, rows=Math.ceil(H/SP)+2;
+    ctx.strokeStyle=line; ctx.lineWidth=0.5;
+    for(let x=0;x<=cols;x++){ctx.beginPath();ctx.moveTo(x*SP,0);ctx.lineTo(x*SP,H);ctx.stroke();}
+    for(let y=0;y<=rows;y++){ctx.beginPath();ctx.moveTo(0,y*SP);ctx.lineTo(W,y*SP);ctx.stroke();}
+    for(let x=0;x<=cols;x+=skip) for(let y=0;y<=rows;y+=skip){
+      const px=x*SP, py=y*SP;
+      const dist=Math.hypot(px-mX, py-mY);
+      const glow=Math.max(0,1-dist/200);
+      const wave=Math.sin(t+x*0.5+y*0.3)*0.5+0.5;
+      const alpha=wave*0.09+glow*0.32;
+      if(alpha>0.02){
+        ctx.beginPath();ctx.arc(px,py,1.2+glow*3,0,Math.PI*2);
+        ctx.fillStyle=`rgba(${dot[0]},${dot[1]},${dot[2]},${alpha})`;ctx.fill();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ═══════════════════════════════════════════
+   SKILL CONSTELLATION
+═══════════════════════════════════════════ */
+(function() {
+  const c = document.getElementById('constellation-canvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  let W=0, H=0;
+  function resize() { const r=c.parentElement.getBoundingClientRect(); W=c.width=r.width; H=c.height=r.height; }
+  window.addEventListener('resize', () => setTimeout(resize, 100)); setTimeout(resize, 400);
+
+  const nodes = [
+    {label:'Python',    x:.50,y:.50,r:20,color:'#C9A227',links:[1,2,3,4,5]},
+    {label:'Django',    x:.28,y:.30,r:15,color:'#C9A227',links:[6,7]},
+    {label:'PostgreSQL',x:.72,y:.28,r:14,color:'#17B899',links:[8]},
+    {label:'Celery',    x:.20,y:.65,r:12,color:'#17B899',links:[9]},
+    {label:'Redis',     x:.80,y:.65,r:11,color:'#17B899',links:[]},
+    {label:'Docker',    x:.55,y:.84,r:10,color:'#8A8270',links:[]},
+    {label:'REST APIs', x:.12,y:.44,r:9, color:'#8A8270',links:[]},
+    {label:'Laravel',   x:.30,y:.11,r:9, color:'#8A8270',links:[]},
+    {label:'Azure',     x:.86,y:.17,r:9, color:'#8A8270',links:[]},
+    {label:'ML / AI',   x:.07,y:.83,r:12,color:'#E03B3B',links:[]},
+    {label:'Vue.js',    x:.40,y:.89,r:8, color:'#8A8270',links:[]},
+    {label:'Flutter',   x:.70,y:.89,r:8, color:'#8A8270',links:[]},
+  ];
+  let t=0, mX=400, mY=200;
+  // Mouse
+  c.parentElement.addEventListener('mousemove', e => { const r=c.getBoundingClientRect(); mX=e.clientX-r.left; mY=e.clientY-r.top; });
+  // Touch — use centroid if multi-touch
+  c.parentElement.addEventListener('touchmove', e => {
+    e.preventDefault();
+    const r=c.getBoundingClientRect();
+    let sx=0,sy=0;
+    for(const t of e.touches){sx+=t.clientX;sy+=t.clientY;}
+    mX=(sx/e.touches.length)-r.left; mY=(sy/e.touches.length)-r.top;
+  }, {passive:false});
+
+  function draw() {
+    if (!W||!H) { requestAnimationFrame(draw); return; }
+    ctx.clearRect(0,0,W,H); t+=0.008;
+    const dark = html.dataset.theme==='dark';
+    const tDef = dark ? '#5A5870' : '#8A8270';
+    const tHov = dark ? '#E8E6DE' : '#1A1814';
+    const lineBase = dark ? 'rgba(201,162,39,' : 'rgba(160,124,16,';
+
+    const pl = nodes.map((n,i)=>({...n, px:n.x*W+Math.sin(t+i*.7)*7, py:n.y*H+Math.cos(t+i*1.1)*5}));
+    // Lines
+    pl.forEach(n => n.links.forEach(j => {
+      const t2=pl[j], dist=Math.hypot(n.px-mX,n.py-mY), alpha=Math.max(0.05,0.25-dist/600);
+      ctx.beginPath();ctx.moveTo(n.px,n.py);ctx.lineTo(t2.px,t2.py);
+      ctx.strokeStyle=lineBase+alpha+')';ctx.lineWidth=.8;ctx.stroke();
+    }));
+    // Nodes
+    pl.forEach(n => {
+      const dist=Math.hypot(n.px-mX,n.py-mY), hv=Math.max(0,1-dist/80);
+      if(hv>0){
+        const g=ctx.createRadialGradient(n.px,n.py,0,n.px,n.py,n.r*3*(1+hv));
+        g.addColorStop(0,n.color+'44');g.addColorStop(1,'transparent');
+        ctx.beginPath();ctx.arc(n.px,n.py,n.r*3,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+      }
+      ctx.beginPath();ctx.arc(n.px,n.py,n.r*(1+hv*.3),0,Math.PI*2);
+      ctx.fillStyle=n.color+(hv>.3?'FF':'55');ctx.fill();
+      ctx.strokeStyle=n.color;ctx.lineWidth=1;ctx.stroke();
+      ctx.fillStyle=hv>.2?tHov:tDef;
+      ctx.font=`${hv>.2?600:400} ${10+hv*2}px 'Syne',sans-serif`;
+      ctx.textAlign='center';ctx.fillText(n.label,n.px,n.py+n.r+13);
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEALS
+═══════════════════════════════════════════ */
+const revObs = new IntersectionObserver(
+  es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('in-view'); }),
+  { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+);
+document.querySelectorAll('.reveal,.principle,.cap-card').forEach(el => revObs.observe(el));
+
+/* ═══════════════════════════════════════════
+   COUNTERS
+═══════════════════════════════════════════ */
+const cObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el=e.target, target=+el.dataset.count;
+  let cur=0;
+  const tick=setInterval(()=>{cur=Math.min(cur+target/60,target);el.textContent=Math.floor(cur);if(cur>=target)clearInterval(tick);},16);
+  cObs.unobserve(el);
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(c=>cObs.observe(c));
+
+/* ═══════════════════════════════════════════
+   WORK ACCORDION
+═══════════════════════════════════════════ */
+document.querySelectorAll('.work-item').forEach(item => {
+  item.querySelector('.work-header').addEventListener('click', () => {
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.work-item').forEach(i=>{i.classList.remove('open');i.querySelector('.work-arrow').textContent='+';});
+    if (!open) { item.classList.add('open'); item.querySelector('.work-arrow').textContent='×'; }
+  });
+});
+
+/* ═══════════════════════════════════════════
+   NAVIGATION SYNC
+═══════════════════════════════════════════ */
+const dots    = document.querySelectorAll('.nav-dot');
+const mBtns   = document.querySelectorAll('.mnav-btn');
+const sIds    = ['identity','axiom','capabilities','works','philosophy','signal'];
+
+function scrollTo(id) { document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+dots.forEach(d => {
+  d.addEventListener('click', () => scrollTo(d.dataset.target));
+  d.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' ') scrollTo(d.dataset.target); });
+});
+mBtns.forEach(b => {
+  b.addEventListener('click', e => {
+    // Ripple effect
+    const rect=b.getBoundingClientRect();
+    const rip=document.createElement('span'); rip.classList.add('ripple');
+    const size=Math.max(rect.width,rect.height);
+    rip.style.cssText=`width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+    b.appendChild(rip); setTimeout(()=>rip.remove(),500);
+    scrollTo(b.dataset.target);
+  });
+});
+
+const secObs = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      const id=e.target.id;
+      dots.forEach(d=>d.classList.toggle('active',d.dataset.target===id));
+      mBtns.forEach(b=>b.classList.toggle('active',b.dataset.target===id));
+    }
+  });
+},{threshold:.4});
+sIds.forEach(id=>{const el=document.getElementById(id);if(el)secObs.observe(el);});
+
+/* ═══════════════════════════════════════════
+   HAPTIC-STYLE FEEDBACK on interactive elements
+   (visual spring on mobile taps)
+═══════════════════════════════════════════ */
+document.querySelectorAll('.axiom-pill,.signal-link,.cap-card').forEach(el => {
+  el.addEventListener('touchstart', () => { el.style.transform='scale(0.98)'; el.style.transition='transform 0.1s'; },{passive:true});
+  el.addEventListener('touchend',   () => { el.style.transform=''; setTimeout(()=>el.style.transition='',200); },{passive:true});
+});
+</script>
+</body>
+</html>
